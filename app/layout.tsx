@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "../components/controls";
 import "./style.css";
 
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <Nav />
         {children}
+        <Analytics />
       </body>
     </html>
   );
