@@ -1,0 +1,71 @@
+﻿import type { Product } from "../types";
+export const setmeow: Product = {
+  slug: "setmeow",
+  name: "SetMeow",
+  category: "Team collaboration / Kanban",
+  headline: "Who has the next move?",
+  summary:
+    "SetMeow is a shared Kanban board where teammates can see who owns a task, read the discussion and follow progress as it happens.",
+  live: "https://set-meow.vercel.app/",
+  tags: ["Team collaboration", "Real-time updates", "Kanban"],
+  chapters: [
+    {
+      id: "strategy",
+      title: "The moment work changes hands",
+      intro:
+        "Imagine a designer moving a landing page into review. The board shows the new status, but the reviewer still needs to know what changed and what to check. Could a small team skip a follow-up message by keeping the assignment, discussion and status together?",
+    },
+    {
+      id: "workflow",
+      title: "A design review in SetMeow",
+      intro:
+        "On a shared board, the team creates sections that match its workflow. Here’s how a handoff could work.",
+      flow: [
+        "The designer opens the landing page card and assigns the reviewer.",
+        "They comment on the card asking for a check of the mobile layout.",
+        "They move the card to Review. Teammates watching the board see the change immediately.",
+        "The reviewer replies on the same card and moves it to Done.",
+      ],
+    },
+    {
+      id: "decisions",
+      title: "Three product choices",
+      decisions: [
+        {
+          title: "Keep the conversation on the card",
+          reasoning:
+            "The reviewer can read the request and respond where the work is tracked. The next person to open the card can see that discussion too.",
+        },
+        {
+          title: "Give people two ways to move work",
+          reasoning:
+            "Dragging a card is convenient on a large board. A move menu lets someone choose a destination even when the target column is off screen.",
+        },
+        {
+          title: "Make live activity trustworthy",
+          reasoning:
+            "The board shows who is present. I fixed a timing issue so people can appear on the board without waiting for a separate data request to finish.",
+        },
+      ],
+    },
+    {
+      id: "reflection",
+      title: "Can a new team complete its first handoff?",
+      intro:
+        "Today, admins can invite only people who already have a SetMeow account. That creates an extra step before a new teammate can participate. I would test an invitation link that lets the recipient sign up and land in the right workspace.",
+      decisions: [
+        {
+          title: "Measure the first handoff",
+          reasoning:
+            "I would track the share of new workspaces where, within seven days of creation, one member assigns a card to another and that person comments on it or moves it. This distinguishes a shared workflow from a board one person set up alone.",
+        },
+        {
+          title: "Check whether the handoff was clear",
+          reasoning:
+            "I would ask the recipient to explain what they need to do next before contacting the sender. A comment can mean the handoff worked, or it can mean the instructions were unclear.",
+        },
+      ],
+    },
+  ],
+};
+
