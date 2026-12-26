@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Portfolio, Preview, email, resume } from "../components/portfolio";
+import { Copy } from "../components/controls";
 
 const projects = [
   {
@@ -10,15 +11,14 @@ const projects = [
     result: "Used by 10+ local cricket teams",
   },
   {
-    slug: "setmeow", name: "SetMeow", title: "Real-time Kanban for small teams",
+    slug: "setmeow", name: "setMeow", title: "Real-time Kanban for small teams",
     tags: ["User journeys", "Onboarding", "Metrics"],
     summary: "I built a shared board that keeps the task, its owner and the conversation together, so reviewers can see what changed and what to check next.",
     result: "Live updates and in-card discussions",
   },
 ];
 const skills = [
-  ["User research", "Problem framing", "Journey mapping", "MVP scoping", "Success metrics"],
-  ["React Native", "TypeScript", "Expo", "SQLite", "Express", "PostgreSQL"],
+  ["User research", "Problem framing", "Journey mapping", "MVP scoping", "A/B testing", "Success metrics"],
 ];
 
 export default function Home() {
@@ -38,26 +38,33 @@ export default function Home() {
     <section id="about">
       <h2>About</h2>
       <ul>
-        <li>I’m Ashish. I like finding the little workarounds people use every day and asking what made them necessary.</li>
-        <li>I talk to people, sketch a few ideas and build the smallest version I can put in their hands. Then I watch where they get stuck.</li>
-        <li>I’m studying computer science at AKTU and looking for opportunities in product management.</li>
+        <li>I’m Ashish, a computer science student based in Delhi who enjoys understanding how people work and building simpler tools around them.</li>
+        <li>I care about getting the problem right first - listening carefully, keeping solutions minimal, and learning from real use rather than assumptions.</li>
+        <li>I’m looking for opportunities in product management where I can sit between users, design, and engineering.</li>
       </ul>
     </section>
     <section>
       <h2>Connect</h2>
       <div className="connect">
-        <a href={resume} target="_blank">Résumé</a>
-        <a href="https://www.linkedin.com/in/ashish-pundir-9208662a1/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/ASHISHPUNDIR12" target="_blank">GitHub</a>
+        <a href={resume} target="_blank" rel="noopener noreferrer">Résumé</a>
+        <a href="https://www.linkedin.com/in/ashish-pundir-9208662a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/ASHISHPUNDIR12" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={"mailto:" + email}>Email</a>
       </div>
     </section>
     <section>
       <h2>Experience</h2>
-      <div className="job">
-        <b aria-hidden="true">SONY</b>
-        <div><strong>Sony India</strong>Operations Intern</div>
-        <span>Feb 2026 – Aug 2026</span>
+      <div className="jobEntry">
+        <div className="job">
+          <b aria-hidden="true">SONY</b>
+          <div><strong>Sony India</strong>Operations Intern · New Delhi</div>
+          <span>Feb 2026 – Aug 2026</span>
+        </div>
+        <ul>
+          <li>Managed customer escalations from initial complaint to resolution, coordinating with service and support teams to resolve high-priority cases.</li>
+          <li>Prioritized aging tickets and followed up with case owners to improve SLA adherence.</li>
+          <li>Analyzed customer complaint records to identify recurring issues and guide improvements to the escalation process.</li>
+        </ul>
       </div>
     </section>
     <section id="work">
@@ -84,13 +91,16 @@ export default function Home() {
     <section>
       <h2>Education</h2>
       <div className="degrees">
-        <div><b>B.Tech in Computer Science and Engineering, AKTU</b>2025 – 2028</div>
-        <div><b>Diploma in Computer Science</b>2023 – 2025</div>
+        <div><span><b>B.Tech in Computer Science, AKTU</b><small>Dr. A.P.J. Abdul Kalam Technical University</small></span><span>2025 – 2028</span></div>
+        <div><span><b>Diploma in Computer Engineering, DSEU</b><small>Delhi Skill and Entrepreneurship University</small></span><span>2023 – 2025</span></div>
       </div>
     </section>
     <div id="contact">
       <p>Let’s build something useful.</p>
-      <a className="press" href={"mailto:" + email}>{email}</a>
+      <div className="contactActions">
+        <a className="press" href={"mailto:" + email}>Email Ashish ↗</a>
+        <Copy email={email} className="outline" />
+      </div>
     </div>
   </Portfolio>
 }

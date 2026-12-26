@@ -1,6 +1,8 @@
 import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import "lenis/dist/lenis.css";
+import { SmoothScroll } from "../components/smooth-scroll";
 import "./portfolio.css";
 import "./style.css";
 
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ashishpundir.vercel.app"),
   title: "Ashish Pundir - Product Builder",
   description:
-    "Explore Kirkit and SetMeow, two products built by Ashish Pundir.",
+    "Explore Kirkit and setMeow, two products built by Ashish Pundir.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,6 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         {children}
+        <SmoothScroll />
         <Analytics />
       </body>
     </html>

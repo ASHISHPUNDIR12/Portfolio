@@ -1,12 +1,13 @@
 import type { Product } from "../types";
 export const setmeow: Product = {
   slug: "setmeow",
-  name: "SetMeow",
+  name: "setMeow",
   category: "Team collaboration / Kanban",
   headline: "Making team handoffs clear.",
   summary:
     "I built a real-time Kanban board where teammates can see who owns a task, what changed and what needs to happen next.",
   live: "https://set-meow.vercel.app/",
+  repo: "https://github.com/ASHISHPUNDIR12/setMeow",
   tags: ["Team collaboration", "Real-time updates", "Kanban"],
   skills: [
     "Problem framing",
@@ -23,7 +24,7 @@ export const setmeow: Product = {
     },
     {
       id: "workflow",
-      title: "A design review in SetMeow",
+      title: "A design review in setMeow",
       intro:
         "On a shared board, the team creates sections that match its workflow. Here’s how a handoff could work.",
       flow: [
@@ -58,7 +59,7 @@ export const setmeow: Product = {
       id: "reflection",
       title: "Can a new team complete its first handoff?",
       intro:
-        "Today, admins can invite only people who already have a SetMeow account. That creates an extra step before a new teammate can participate. I would test an invitation link that lets the recipient sign up and land in the right workspace.",
+        "Today, admins can invite only people who already have a setMeow account. That creates an extra step before a new teammate can participate. I would test an invitation link that lets the recipient sign up and land in the right workspace.",
     },
     {
       id: "measurement",

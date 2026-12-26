@@ -15,7 +15,7 @@ export function Nav() {
           className="menu"
           onClick={() => set(!open)}
           aria-expanded={open}
-        >
+        >git 
           Menu {open ? "−" : "+"}
         </button>
         <div
@@ -24,7 +24,7 @@ export function Nav() {
         >
           <Link href="/#work">Work</Link>
           <Link href="/#about">About</Link>
-          <a target="_blank" href="/resume/ashish-pundir.pdf">Resume →</a>
+          <a target="_blank" rel="noopener noreferrer" href="/resume/ashish-pundir.pdf">Resume →</a>
           <Link href="/#contact" className="btn small">
             Let’s Talk ↓
           </Link>
@@ -33,10 +33,12 @@ export function Nav() {
     </header>
   );
 }
-export function Copy({ email }: { email: string }) {
+export function Copy({ email, className }: { email: string; className?: string }) {
   const [label, set] = useState("Copy email");
   return (
     <button
+      type="button"
+      className={className}
       aria-live="polite"
       onClick={async () => {
         try {
@@ -65,7 +67,14 @@ export function DocumentPreview({
       <button className="docButton" onClick={() => ref.current?.showModal()}>
         {artifact.title} ↗
       </button>
-      <dialog ref={ref} aria-label={artifact.title}>
+      <dialog
+        ref={ref}
+        aria-label={artifact.title}
+        data-lenis-prevent
+        onClick={(e) => {
+          if (e.target === e.currentTarget) ref.current?.close();
+        }}
+      >
         <button autoFocus onClick={() => ref.current?.close()}>
           Close ×
         </button>

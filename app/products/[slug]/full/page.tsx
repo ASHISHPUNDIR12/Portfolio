@@ -78,7 +78,7 @@ export default async function Study(props: Props) {
         </div>
       </div>
       <Link
-        className={"nextProduct " + next.slug + "/full"}
+        className={"nextProduct " + next.slug}
         href={"/products/" + next.slug + "/full"}>
         <small>NEXT PRODUCT</small>
         <h2>{next.name} →</h2>

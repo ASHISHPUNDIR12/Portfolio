@@ -34,7 +34,7 @@ const studies = {
     title: "The moment work changes hands",
     problem: "A designer moves a landing page into review. The reviewer can see the new status, but still has to ask what changed and which screen to check. I wanted that request to travel with the work.",
     question: "Can the reviewer start without sending a follow-up message?",
-    journey: "A design review in SetMeow",
+    journey: "A design review in setMeow",
     steps: ["Assign a reviewer", "Add a request", "Move to Review", "Reply and close"],
     flow: "The designer assigns a reviewer and adds “Please check the mobile layout” to the card. When it moves to Review, the team sees the change immediately. The reviewer replies there and moves it to Done.",
     decisions: [
@@ -74,12 +74,13 @@ export default async function Study(props: Props) {
     <article className={"brief " + p.slug}>
       <div className="intro">
         <div>
-          <b>Case study　/　{p.type}</b>
+          <b>Case study / {p.type}</b>
           <h1>{p.name}</h1>
           <p>{p.intro}</p>
           <div className="buttons">
-            <a className="press" href={p.live} target="_blank">Live product</a>
-            <a href={p.url} target="_blank">{p.media}</a>
+            <a className="press" href={p.live} target="_blank" rel="noopener noreferrer">Live product</a>
+            <a href={p.url} target="_blank" rel="noopener noreferrer">{p.media}</a>
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
           </div>
         </div>
         <Preview slug={p.slug}/>
@@ -109,11 +110,11 @@ export default async function Study(props: Props) {
         <h2>{p.closing}</h2>
         <div className="prose">
           {p.thoughts.map(text => <p key={text}>{text}</p>)}
-          <Link href={"/products/" + p.slug + "/full"}>{p.link}　↗</Link>
+          <Link href={"/products/" + p.slug + "/full"}>{p.link} ↗</Link>
         </div>
       </section>
       <div className="studyLinks">
-        <Link href="/#work">←　All products</Link>
+        <Link href="/#work">← All products</Link>
         <Link href={"/products/" + next.slug}><span>Next case study</span>{next.name} →</Link>
       </div>
     </article>

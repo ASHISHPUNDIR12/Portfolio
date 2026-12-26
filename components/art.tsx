@@ -52,7 +52,7 @@ export function Notebook() {
       <Link
         href="/products/setmeow"
         className="stickyNote"
-        aria-label="Explore SetMeow">
+        aria-label="Explore setMeow">
         <i />
         Kanban
         <br />
@@ -96,7 +96,7 @@ export function ProductArt({ slug }: { slug: string }) {
     <div className="boardArt">
       <a
         href="/images/setmeow-board.png"
-        aria-label="View the full-size SetMeow board"
+        aria-label="View the full-size setMeow board"
       >
         <span className="boardWindow">
           <span className="boardBar">setmeow</span>

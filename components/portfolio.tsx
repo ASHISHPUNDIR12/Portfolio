@@ -1,34 +1,30 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { PortfolioNav } from "./portfolio-nav";
 
 export const resume = "/resume/ashish-pundir.pdf";
 export const email = "pundirashish154@gmail.com";
 
 export function Portfolio({ children, home = false }: {children: ReactNode; home?: boolean}) {
   return <div className="portfolio" id="top">
-    <nav aria-label="Main navigation">
-      <Link className="brand" href="/">Ashish<span>.</span></Link>
-      {home ? <>
-        <a href="#about">About</a>
-        <a href="#work">Products</a>
-        <a href="#contact">Contact</a>
-        <a className="press" href={resume} target="_blank">Résumé</a>
-      </> : <Link href="/"><b>←　Back to portfolio</b></Link>}
-    </nav>
+    <PortfolioNav home={home} resume={resume} />
     <main id="main">{children}</main>
-    <footer>© 2026 Ashish Pundir<a href="#top"><b>Back to top</b></a></footer>
+    <footer className="portfolio-credit">
+      <span>Built by <Link href="/">Ashish Pundir</Link></span>
+      <span>© 2026 <span aria-hidden="true">·</span> <a href="#top">Back to top ↑</a></span>
+    </footer>
   </div>
 }
 
 export function Preview({slug}: {slug: string}) {
   return <div className="preview">
     {slug === "kirkit" ? <div className="devices">
-      <Image src="/images/kirkit-3.webp" width={340} height={609} alt="Kirkit match dashboard"/>
-      <Image src="/images/kirkit-6.webp" width={340} height={609} alt="Ball-by-ball scoring controls"/>
+      <Image src="/images/kirkit-3.webp" width={340} height={609} sizes="(max-width: 520px) 32vw, (max-width: 700px) 132px, 115px" alt="Kirkit match dashboard"/>
+      <Image src="/images/kirkit-6.webp" width={340} height={609} sizes="(max-width: 520px) 32vw, (max-width: 700px) 132px, 115px" alt="Ball-by-ball scoring controls"/>
     </div> : <div className="browser">
       <div>setmeow</div>
-      <Image src="/images/setmeow-board.png" width={1915} height={867} sizes="350px" alt="SetMeow product launch board"/>
+      <Image src="/images/setmeow-board.png" width={1915} height={867} sizes="350px" alt="setMeow product launch board"/>
     </div>}
   </div>
 }
