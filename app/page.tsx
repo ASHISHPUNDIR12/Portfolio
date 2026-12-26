@@ -1,247 +1,96 @@
+import Image from "next/image";
 import Link from "next/link";
-import { products } from "../content/products";
-import { Notebook, ProductArt, ProductTags } from "../components/art";
-import { Copy } from "../components/controls";
+import { Portfolio, Preview, email, resume } from "../components/portfolio";
 
-const email = "pundirashish154@gmail.com";
-
-const education = [
+const projects = [
   {
-    qualification: "B.Tech in Computer Science and Engineering",
-    institution: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
-    years: "2025 – 2028",
-    status: "Currently pursuing",
+    slug: "kirkit", name: "Kirkit", title: "Offline cricket scoring",
+    tags: ["User research", "MVP scope", "Offline UX"],
+    summary: "I interviewed 20 people at local grounds and built a scorebook that lets scorers log each ball, undo a mistake and share a PDF after the match.",
+    result: "Used by 10+ local cricket teams",
   },
   {
-    qualification: "Diploma in Computer Science",
-    years: "2023 – 2025",
-    status: "Completed",
+    slug: "setmeow", name: "SetMeow", title: "Real-time Kanban for small teams",
+    tags: ["User journeys", "Onboarding", "Metrics"],
+    summary: "I built a shared board that keeps the task, its owner and the conversation together, so reviewers can see what changed and what to check next.",
+    result: "Live updates and in-card discussions",
   },
 ];
-
-const experiences = [
-  {
-    company: "Sony India",
-    role: "Operations Intern",
-    period: "Feb 2026 – Aug 2026",
-    description:
-      "I worked with customers over email to understand what was going wrong. I guided them through technical fixes when I could and escalated more complex issues to the appropriate team.",
-  },
+const skills = [
+  ["User research", "Problem framing", "Journey mapping", "MVP scoping", "Success metrics"],
+  ["React Native", "TypeScript", "Expo", "SQLite", "Express", "PostgreSQL"],
 ];
-
-function Experience() {
-  return (
-    <section className="wrap experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">
-        Professional <em>experience.</em>
-      </h2>
-      <ol className="timeline">
-        {experiences.map(({ company, role, period, description }) => (
-          <li key={company + role + period}>
-            <small>{period}</small>
-            <h3>{company}</h3>
-            <strong>{role}</strong>
-            <p>{description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
 
 export default function Home() {
-  return (
-    <>
-      <main id="main">
-        <section className="hero wrap">
-          <div>
-            <div className="hello">
-              <span>✳</span> Hey, I’m Ashish!
-            </div>
-            <h1>
-              I find problems.
-              <br />I talk to people.
-              <br />I <em className="marker">build products.</em>
-            </h1>
-            <p>
-              I’m Ashish, a product builder with a technical background and a
-              curiosity for how people think, behave, and solve everyday
-              problems. I enjoy turning real-world challenges into simple,
-              thoughtful products, taking ownership from discovery to launch and
-              learning from what happens next.
-            </p>
-            <div className="actions">
-              <a className="btn dark" href="#work">
-                Explore my work ↓
-              </a>
-              <a target="_blank" className="textLink" href="/resume/ashish-pundir.pdf">
-                View resume →
-              </a>
-            </div>
-          </div>
-          <Notebook />
-        </section>
-        <section className="wrap work" id="work">
-          <div className="sectionHead">
-            <h2>
-              Things I’ve <em>built.</em>
-            </h2>
-            <span>From first conversations to working products. ⤵</span>
-          </div>
-          {products.map((p) => (
-            <article className={"showcase " + p.slug} key={p.slug}>
-              <div className="productCopy">
-                <small>{p.category}</small>
-                <h3>
-                  {p.name}
-                  <span>.</span>
-                </h3>
-                <h4>{p.headline}</h4>
-                <p>{p.summary}</p>
-                {p.slug === "kirkit" && (
-                  <ul className="facts">
-                    <li>
-                      <strong>20</strong> people interviewed
-                    </li>
-                    <li>
-                      <strong>10+</strong> local teams
-                    </li>
-                  </ul>
-                )}
-                <ProductTags tags={p.tags} skills={p.skills} />
-                <div className="actions">
-                  <Link className="btn dark" href={"/products/" + p.slug}>
-                    Explore case study →
-                  </Link>
-                  <a
-                    className="textLink"
-                    href={p.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit live website ↗
-                  </a>
-                </div>
-              </div>
-              <ProductArt slug={p.slug} />
-            </article>
-          ))}
-        </section>
-        <section className="wrap process">
-          <h2>
-            How I approach <em>a problem.</em>
-          </h2>
-          <ol>
-            {[
-              [
-                "Research",
-                "Map the journey. Find friction with evidence, not opinions.",
-                "research",
-              ],
-              [
-                "Decide",
-                "Frame the trade-off. Choose X over Y with a reason attached.",
-                "decisions",
-              ],
-              [
-                "Ship",
-                "Build or spec it end-to-end. Live beats slideware.",
-                "experience",
-              ],
-              [
-                "Measure",
-                "Define success metrics before launch, not after.",
-                "reflection",
-              ],
-            ].map(([title, description, id], index) => (
-              <li key={id}>
-                <Link href={"/products/kirkit#" + id}>
-                  <span aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="wrap about" id="about">
-          <h2>
-            A little more
-            <br />
-            <em>about me.</em>
-          </h2>
-          <p>
-            I’m Ashish, a product builder with a technical background. I like
-            getting close enough to a problem to see the small details, like
-            what happens when a cricket scorer needs to undo the last ball.
-            Building Kirkit and SetMeow lets me follow those questions from an
-            idea to a working product.
-          </p>
-        </section>
-        <Experience />
-        <section className="wrap education">
-          <h2>Education</h2>
-          <ol>
-            {education.map(({ qualification, institution, years, status }) => (
-              <li key={qualification}>
-                <h3>{qualification}</h3>
-                {institution && <p>{institution}</p>}
-                <p>
-                  {years} · {status}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </main>
-      <footer className="site-footer" id="contact">
-        <div className="wrap">
-          <div className="footer-contact">
-            <h2>
-              Let’s build something <em>useful.</em>
-            </h2>
-            <div className="footer-email">
-              <a href={`mailto:${email}`}>
-                {email} <span aria-hidden="true">→</span>
-              </a>
-              <Copy email={email} />
-            </div>
-          </div>
-          <div className="footer-details">
-            <p>
-              <strong>Ashish Pundir</strong>
-              <span>Product builder</span>
-            </p>
-            <ul className="footer-links" aria-label="Profiles and résumé">
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/ashish-pundir-9208662a1/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/ASHISHPUNDIR12"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a target="_blank" href="/resume/ashish-pundir.pdf">
-                  Résumé <span aria-hidden="true">→</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+  return <Portfolio home>
+    <div className="motto"><span>I find problems. I talk to people. <span>I build products.</span></span></div>
+    <div className="profile">
+      <Image className="portrait" src="/images/ashish-pundir.jpg" width={112} height={112} alt="Ashish Pundir" priority />
+      <div>
+        <h1>Ashish Pundir</h1>
+        <p>Product builder with a technical background</p>
+        <div className="buttons">
+          <a href="#work" className="press">View products</a>
+          <a href={"mailto:" + email} className="outline">Send an email</a>
         </div>
-      </footer>
-    </>
-  );
+      </div>
+    </div>
+    <section id="about">
+      <h2>About</h2>
+      <ul>
+        <li>I’m Ashish. I like finding the little workarounds people use every day and asking what made them necessary.</li>
+        <li>I talk to people, sketch a few ideas and build the smallest version I can put in their hands. Then I watch where they get stuck.</li>
+        <li>I’m studying computer science at AKTU and looking for opportunities in product management.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Connect</h2>
+      <div className="connect">
+        <a href={resume} target="_blank">Résumé</a>
+        <a href="https://www.linkedin.com/in/ashish-pundir-9208662a1/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/ASHISHPUNDIR12" target="_blank">GitHub</a>
+        <a href={"mailto:" + email}>Email</a>
+      </div>
+    </section>
+    <section>
+      <h2>Experience</h2>
+      <div className="job">
+        <b aria-hidden="true">SONY</b>
+        <div><strong>Sony India</strong>Operations Intern</div>
+        <span>Feb 2026 – Aug 2026</span>
+      </div>
+    </section>
+    <section id="work">
+      <h2>Products</h2>
+      <div className="projects">
+        {projects.map(p => <Link key={p.slug} href={"/products/" + p.slug} className={"project " + p.slug}>
+          <Preview slug={p.slug}/>
+          <div className="details">
+            <h3>{p.name}</h3>{p.title}
+            <div className="chips">{p.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+            <p>{p.summary}</p>
+            <strong>{p.result}</strong>
+            <b>Read case study <span>→</span></b>
+          </div>
+        </Link>)}
+      </div>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <div className="skillList">{skills.map(row => <div key={row[0]} className="chips">
+        {row.map(skill => <span key={skill}>{skill}</span>)}
+      </div>)}</div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div className="degrees">
+        <div><b>B.Tech in Computer Science and Engineering, AKTU</b>2025 – 2028</div>
+        <div><b>Diploma in Computer Science</b>2023 – 2025</div>
+      </div>
+    </section>
+    <div id="contact">
+      <p>Let’s build something useful.</p>
+      <a className="press" href={"mailto:" + email}>{email}</a>
+    </div>
+  </Portfolio>
 }

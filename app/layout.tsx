@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Nav } from "../components/controls";
+import "./portfolio.css";
 import "./style.css";
 
 const body = localFont({
@@ -15,6 +15,7 @@ const serif = localFont({ src: "./fonts/serif.woff", variable: "--serif" });
 const hand = localFont({ src: "./fonts/hand.woff", variable: "--hand" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ashishpundir.vercel.app"),
   title: "Ashish Pundir - Product Builder",
   description:
     "Explore Kirkit and SetMeow, two products built by Ashish Pundir.",
@@ -29,10 +30,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Nav />
         {children}
         <Analytics />
       </body>
     </html>
   );
 }
+
+
