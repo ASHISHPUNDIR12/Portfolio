@@ -1154,21 +1154,92 @@ details summary {
     height: 61px;
   }
   .menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .menu[aria-expanded="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .menu-icon {
+    position: relative;
     display: block;
+    width: 14px;
+    height: 9px;
+  }
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.75px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: center;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .menu-icon span:first-child {
+    top: 1px;
+  }
+  .menu-icon span:last-child {
+    bottom: 1px;
+  }
+  .menu[aria-expanded="true"] .menu-icon span:first-child {
+    transform: translateY(2.625px) rotate(45deg);
+  }
+  .menu[aria-expanded="true"] .menu-icon span:last-child {
+    transform: translateY(-2.625px) rotate(-45deg);
   }
   .navLinks {
-    display: none;
+    display: grid;
+    gap: 6px;
     position: absolute;
     top: 61px;
     inset-inline: 0;
-    padding: 18px 6%;
-    background: var(--paper);
+    padding: 12px 5.5% 20px;
+    background: rgba(255, 252, 243, 0.96);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 32px -18px rgba(32, 32, 29, 0.28);
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.22s ease;
+  }
+  .navLinks a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  .navLinks a:not(.btn):hover {
+    background: #fff3ca;
+    text-decoration: none;
+  }
+  .navLinks .btn.small {
+    margin-top: 4px;
+    min-height: 44px;
   }
   .navLinks.opened {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
   }
   .wrap,
   nav {

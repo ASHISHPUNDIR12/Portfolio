@@ -5,20 +5,43 @@ import { useState, useRef, useEffect } from "react";
 import type { ProductArtifact, Iteration } from "../content/types";
 export function Nav() {
   const [open, set] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") set(false);
+    }
+    function onResize() {
+      if (window.innerWidth > 640) set(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
   return (
-    <header>
+    <header className={open ? "menu-open" : undefined}>
       <nav>
-        <Link className="word" href="/">
+        <Link className="word" href="/" onClick={() => set(false)}>
           Ashish<span>.</span>
         </Link>
         <button
+          type="button"
           className="menu"
           onClick={() => set(!open)}
           aria-expanded={open}
-        >git 
-          Menu {open ? "−" : "+"}
+          aria-controls="study-nav-links"
+          aria-label={open ? "Close menu" : "Open menu"}
+        >
+          <span>Menu</span>
+          <span className="menu-icon" aria-hidden="true">
+            <span />
+            <span />
+          </span>
         </button>
         <div
+          id="study-nav-links"
           className={"navLinks " + (open ? "opened" : "")}
           onClick={() => set(false)}
         >
