@@ -16,6 +16,11 @@
     align-items: center;
     justify-content: space-between;
   }
+}
+.full-study > .nav-shell {
+  width: 94%;
+}
+:is(.portfolio, .full-study) {
   .nav-backdrop {
     display: none;
   }
@@ -40,7 +45,7 @@
     height: auto;
     min-height: 50px;
     margin: 0;
-    padding: 6px var(--pad);
+    padding: 6px 21px;
     gap: 8px;
     background: rgba(255, 252, 243, 0.96);
     border: 1px solid rgba(32, 32, 29, 0);
@@ -87,6 +92,8 @@
   .nav-bar .press:hover { transform: translateY(-1px); box-shadow: 0 4px 10px -2px rgba(32, 32, 29, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
   .brand { margin-right: auto; font-size: 21px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; flex-shrink: 0; }
   .brand span { color: #eca000; }
+}
+.portfolio {
   footer.portfolio-credit {
     position: relative;
     width: 100%;
@@ -125,7 +132,7 @@
   h3 { font-size: 18px; letter-spacing: -0.02em; }
   p { margin: 0; }
   p, ul, .choices { color: var(--muted); font-size: 15px; line-height: 24px; }
-  .buttons, .connect, .press, .outline {
+  .buttons, .press, .outline {
     display: flex;
     align-items: center;
     font-weight: bold;
@@ -140,7 +147,7 @@
     white-space: nowrap;
   }
   .press { background: var(--yellow); border-color: var(--ink); box-shadow: 1.5px 1.5px var(--ink); }
-  .press:hover, .outline:hover, .connect a:hover, .project:hover {
+  .press:hover, .outline:hover, .project:hover {
     text-decoration: none;
     transform: translateY(-2px);
     box-shadow: 2px 3px var(--ink);
@@ -161,17 +168,53 @@
     border-top: var(--rule);
     display: grid;
     grid-template-columns: 112px 1fr;
-    gap: 20px;
+    gap: 8px 20px;
     align-items: center;
     padding: 22px var(--pad);
   }
-  .portrait { width: 112px; height: 112px; object-fit: cover; border-radius: 16px; }
+  .portrait-frame {
+    position: relative;
+    width: 112px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .portrait { width: 100%; height: 100%; object-fit: cover; }
+  .portrait-alternate {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    object-position: center 28%;
+  }
+  .portrait-frame[aria-checked="true"] .portrait-alternate { opacity: 1; }
   .profile p { margin: 2px 0 12px; }
   ul { margin: 0; padding: 15px 30px 21px 43px; }
   ul li::marker { color: #ac6b00; }
   ul li + li { margin-top: 9px; }
-  .connect { padding: 19px var(--pad); }
-  .connect a { flex: 1; text-align: center; color: var(--paper); background: var(--ink); border-radius: 7px; padding: 7px; }
+  .connect {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 19px var(--pad);
+  }
+  .connect a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 8px 14px;
+    background: var(--paper);
+    border: var(--rule);
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .connect a svg { width: 16px; height: 16px; flex: none; }
+  .connect a span { margin-left: auto; color: var(--muted); }
+  .connect a:is(:hover, :focus-visible) {
+    background: var(--butter);
+    border-color: #b99e5e;
+    text-decoration: none;
+  }
   .jobEntry { padding: 20px var(--pad) 22px; }
   .jobEntry .job { padding: 0; }
   .jobEntry ul { padding: 12px 0 0 22px; }
@@ -252,9 +295,9 @@
   .studyLinks span { font-size: 14px; font-weight: normal; color: var(--muted); margin-right: 24px; }
 }
 @media (max-width: 700px) {
+  :is(.portfolio, .full-study) .nav-shell nav.nav-bar { gap: 4px; padding: 6px 8px 6px 14px; }
   .portfolio {
     --pad: 15px;
-    .nav-shell nav.nav-bar { gap: 4px; padding: 6px 8px 6px 14px; }
     .projects, .intro { grid-template-columns: 1fr; }
     .projects { padding-inline: max(var(--pad), (100% - 410px) / 2); }
     .intro > div:first-child { padding: 21px var(--pad) 0; }
@@ -272,7 +315,7 @@
 }
 @media (max-width: 600px) {
   html { scroll-padding-top: 76px; }
-  .portfolio {
+  :is(.portfolio, .full-study) {
     .nav-backdrop {
       display: block;
       position: fixed;
@@ -460,10 +503,10 @@
   .portfolio {
     .motto { padding: 24px 13px; font-size: 24px; line-height: 31px; }
     .profile { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; padding-block: 20px; }
-    .portrait { width: 88px; height: 88px; }
+    .portrait-frame { width: 88px; }
     .profile h1 { font-size: 23px; }
     .profile .buttons { justify-content: center; flex-wrap: wrap; }
-    .connect { display: grid; grid-template-columns: 1fr 1fr; }
+    .connect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .job { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; }
     .job b { grid-row: span 2; }
     .job span { margin-left: 0; }
@@ -477,7 +520,7 @@
   }
 }
 @media (max-width: 360px) {
-  .portfolio {
+  :is(.portfolio, .full-study) {
     .brand { font-size: 19px; }
     .nav-shell nav.nav-bar,
     .nav-shell[data-scrolled="true"] nav.nav-bar,
@@ -487,13 +530,16 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio :is(.press, .outline, .connect a, .project) {
+  .portfolio :is(.press, .outline, .project) {
     transition: transform 0.16s ease, box-shadow 0.16s ease;
   }
-  .portfolio .nav-shell {
+  .portfolio .connect a {
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  :is(.portfolio, .full-study) .nav-shell {
     transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .portfolio .nav-shell nav.nav-bar {
+  :is(.portfolio, .full-study) .nav-shell nav.nav-bar {
     transition:
       padding 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       background-color 0.26s ease,
@@ -501,7 +547,7 @@
       border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.28s ease;
   }
-  .portfolio .nav-bar a:not(.brand):not(.press) {
+  :is(.portfolio, .full-study) .nav-bar a:not(.brand):not(.press) {
     transition: background-color 0.16s ease, color 0.16s ease;
   }
   .portfolio .nav-toggle {

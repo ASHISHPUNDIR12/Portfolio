@@ -50,7 +50,7 @@ export function Notebook() {
         <p>ideas start here.</p>
       </div>
       <Link
-        href="/products/setmeow"
+        href="/products/setmeow/full"
         className="stickyNote"
         aria-label="Explore setMeow">
         <i />
@@ -59,7 +59,7 @@ export function Notebook() {
         <span>□ &nbsp; ▧ &nbsp; ☑</span>
       </Link>
       <Link
-        href="/products/kirkit"
+        href="/products/kirkit/full"
         className="ball"
         aria-label="Explore Kirkit">
         <i />
@@ -85,7 +85,7 @@ export function ProductArt({ slug }: { slug: string }) {
               src={`/images/${file}.webp`}
               width={340}
               height={609}
-              sizes="(max-width: 640px) 40vw, (max-width: 1100px) 18vw, 186px"
+              sizes="106px"
               alt={alt}
             />
           </div>

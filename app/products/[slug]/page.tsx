@@ -115,7 +115,7 @@ export default async function Study(props: Props) {
       </section>
       <div className="studyLinks">
         <Link href="/#work">← All products</Link>
-        <Link href={"/products/" + next.slug}><span>Next case study</span>{next.name} →</Link>
+        <Link href={"/products/" + next.slug + "/full"}><span>Next case study</span>{next.name} →</Link>
       </div>
     </article>
   </Portfolio>

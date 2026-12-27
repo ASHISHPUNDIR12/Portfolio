@@ -1,7 +1,9 @@
 ﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "../../../../content/products";
-import { Contents, Nav } from "../../../../components/controls";
+import { Contents } from "../../../../components/controls";
+import { resume } from "../../../../components/portfolio";
+import { PortfolioNav } from "../../../../components/portfolio-nav";
 import { Artifacts } from "../../../../components/artifacts";
 import { ProductArt, ProductTags } from "../../../../components/art";
 type Props = { params: Promise<{ slug: string }> };
@@ -39,8 +41,8 @@ export default async function Study(props: Props) {
     ),
   );
   return (
-    <><Nav /><main id="main" className="wrap study">
-      <Link href="/#work">← All products</Link>
+    <div className="full-study"><PortfolioNav resume={resume} /><main id="main" className="wrap study">
+      <Link className="study-back" href="/#work">← All products</Link>
       <section id="overview" className={"cover " + p.slug}>
         <div>
           <small>{p.category}</small>
@@ -48,7 +50,7 @@ export default async function Study(props: Props) {
             {p.name}
             <em>.</em>
           </h1>
-          <h3>{p.headline}</h3>
+          <p className="cover-headline">{p.headline}</p>
           <p>{p.summary}</p>
           <small>Role · Product builder</small>
           {p.skills && <ProductTags tags={p.tags} skills={p.skills} />}
@@ -84,7 +86,7 @@ export default async function Study(props: Props) {
         <h2>{next.name} →</h2>
         <p>{next.headline}</p>
       </Link>
-    </main></>
+    </main></div>
   );
 }
 

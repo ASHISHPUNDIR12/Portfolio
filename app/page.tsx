@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Portfolio, Preview, email, resume } from "../components/portfolio";
 import { Copy } from "../components/controls";
+import { PortraitSwitcher } from "../components/portrait-switcher";
 
 const projects = [
   {
@@ -23,18 +23,14 @@ const skills = [
 
 export default function Home() {
   return <Portfolio home>
-    <div className="motto"><span>I find problems. I talk to people. <span>I build products.</span></span></div>
-    <div className="profile">
-      <Image className="portrait" src="/images/ashish-pundir.jpg" width={112} height={112} alt="Ashish Pundir" priority />
-      <div>
-        <h1>Ashish Pundir</h1>
-        <p>Product builder with a technical background</p>
-        <div className="buttons">
-          <a href="#work" className="press">View products</a>
-          <a href={"mailto:" + email} className="outline">Send an email</a>
-        </div>
+    <div className="motto"><span>I like figuring out what’s <span>worth building</span> and why.</span></div>
+    <PortraitSwitcher name="Ashish Pundir">
+      <p>Product builder with a technical background</p>
+      <div className="buttons">
+        <a href="#work" className="press">View products</a>
+        <a href={"mailto:" + email} className="outline">Send an email</a>
       </div>
-    </div>
+    </PortraitSwitcher>
     <section id="about">
       <h2>About</h2>
       <ul>
@@ -46,10 +42,31 @@ export default function Home() {
     <section>
       <h2>Connect</h2>
       <div className="connect">
-        <a href={resume} target="_blank" rel="noopener noreferrer">Résumé</a>
-        <a href="https://www.linkedin.com/in/ashish-pundir-9208662a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/ASHISHPUNDIR12" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href={"mailto:" + email}>Email</a>
+        <a href={resume} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 1.5h6.5L13 5v9.5H3V1.5ZM9.5 1.5V5H13M5.5 8h5m-5 3h5" />
+          </svg>
+          Résumé <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ashish-pundir-9208662a1/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M14.8 0H1.2C.54 0 0 .52 0 1.17v13.66C0 15.48.54 16 1.2 16h13.6c.66 0 1.2-.52 1.2-1.17V1.17C16 .52 15.46 0 14.8 0ZM4.75 13.64H2.38V6h2.37v7.64ZM3.57 4.96a1.37 1.37 0 1 1 0-2.74 1.37 1.37 0 0 1 0 2.74Zm10.07 8.68h-2.37V9.92c0-.89-.02-2.03-1.23-2.03-1.24 0-1.43.96-1.43 1.96v3.79H6.24V6h2.28v1.04h.03a2.5 2.5 0 0 1 2.24-1.23c2.41 0 2.85 1.58 2.85 3.64v4.19Z" />
+          </svg>
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/ASHISHPUNDIR12" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+          </svg>
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <a href={"mailto:" + email}>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="1.5" y="3" width="13" height="10" rx="1.5" />
+            <path d="m2 4 6 4.5L14 4" />
+          </svg>
+          Email <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
     <section>
@@ -70,7 +87,7 @@ export default function Home() {
     <section id="work">
       <h2>Products</h2>
       <div className="projects">
-        {projects.map(p => <Link key={p.slug} href={"/products/" + p.slug} className={"project " + p.slug}>
+        {projects.map(p => <Link key={p.slug} href={"/products/" + p.slug + "/full"} className={"project " + p.slug}>
           <Preview slug={p.slug}/>
           <div className="details">
             <h3>{p.name}</h3>{p.title}
